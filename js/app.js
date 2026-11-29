@@ -506,7 +506,7 @@ function viewLogin() {
     <button type="button" class="btn ghost" data-act="go-register">Registrovat se jako řidič</button>
     ${roster.length ? `<h2>Účty v tomto prohlížeči</h2>${roster.map((u) => `<button type="button" class="card-btn c2" data-act="pick-user" data-email="${esc(u.email)}"><strong>${esc(u.name)}</strong><span>${esc(u.email)}</span></button>`).join("")}<p class="hint">Jen demo v tomto prohlížeči. Hesla se tu nezobrazují.</p>` : ""}
     ${demo ? `<button type="button" class="btn ghost" data-act="demo-admin">Vstoupit jako správce (demo)</button>` : ""}
-    <p class="foot-links"><a href="${TERMS_PAGE}">Obchodní podmínky pro zákazníky</a></p>`);
+    <p class="foot-links"><a href="${TERMS_PAGE}">Všeobecné obchodní podmínky pro zákazníky</a></p>`);
 }
 
 function field(label, name, opts = {}) {
@@ -708,7 +708,7 @@ function currentTerms() {
   const body = S.bundle?.terms?.length ? S.bundle.terms : (known?.body || TERMS_PARAS);
   const label = known?.label || S.bundle?.termsTitle || `verze ${id}`;
   const validFrom = S.bundle?.termsValidFrom || known?.validFrom || "";
-  return { id, body, label, validFrom, title: known?.title || "Obchodní podmínky" };
+  return { id, body, label, validFrom, title: known?.title || "Všeobecné obchodní podmínky" };
 }
 
 function termsHead(t) {
@@ -722,7 +722,7 @@ function termsHead(t) {
 function termsSave() {
   const url = new URL(TERMS_PAGE, location.href).href;
   return `<div class="termssave">
-    <img src="qr-podminky.png" width="132" height="132" alt="QR kód s odkazem na obchodní podmínky">
+    <img src="qr-podminky.png" width="132" height="132" alt="QR kód s odkazem na všeobecné obchodní podmínky">
     <div><strong>Uložit podmínky do svého telefonu</strong>
       <span>Naskenujte QR kód. Stránka obsahuje jen podmínky a jde uložit nebo vytisknout.</span>
       <span class="url">${esc(url.replace(/^https:\/\//, ""))}</span></div>
@@ -736,9 +736,9 @@ function privacyDetails() {
 
 function termsInline() {
   const t = currentTerms();
-  return `<h2 class="sec">Obchodní podmínky</h2>
+  return `<h2 class="sec">Všeobecné obchodní podmínky</h2>
     ${termsHead(t)}
-    <div class="terms-box" tabindex="0" role="region" aria-label="Obchodní podmínky, ${esc(t.label)}">${termsHtml(t.body, esc)}</div>
+    <div class="terms-box" tabindex="0" role="region" aria-label="Všeobecné obchodní podmínky, ${esc(t.label)}">${termsHtml(t.body, esc)}</div>
     <button type="button" class="btn ghost" data-act="show-terms" data-back="order">Číst podmínky na celé obrazovce</button>
     ${termsSave()}
     <p class="hint">Celé znění podmínek vám přijde také e-mailem spolu s potvrzením o přepravě.</p>
@@ -774,13 +774,13 @@ function viewOrder() {
     <form data-act="place-order" autocomplete="off">
       <label>E-mail pro potvrzení<input class="light-in" type="email" data-field="email" inputmode="email" autocomplete="email" value="${esc(S.draft.email || "")}" placeholder="vas@email.cz"></label>
       <p class="hint">E-mail si zkontrolujte. Po objednání už nejde přepsat.</p>
-      <label class="consent"><input type="checkbox" data-field="consentTerms" ${S.draft.consentTerms ? "checked" : ""}><span>Souhlasím s obchodními podmínkami</span></label>
+      <label class="consent"><input type="checkbox" data-field="consentTerms" ${S.draft.consentTerms ? "checked" : ""}><span>Souhlasím se všeobecnými obchodními podmínkami</span></label>
       <label class="consent"><input type="checkbox" data-field="consentPrice" ${S.draft.consentPrice ? "checked" : ""}><span>Souhlasím se smluvní cenou a danou trasou přepravy</span></label>
       <p class="paynote">Klepnutím na tlačítko objednáváte placenou přepravu. Vzniká vám povinnost zaplatit konečnou cenu ${formatKc(offer.priceKc)}.</p>
       <p class="hint" id="order-need">${ready ? "" : "Tlačítko se zpřístupní po vyplnění e-mailu a zaškrtnutí obou souhlasů."}</p>
       <button class="btn xl" id="order-btn" type="submit" ${ready && !S.busy ? "" : "disabled"}>${ordering ? spinLabel("Ukládám objednávku…") : orderLabel}</button>
     </form>
-    <p class="hint">Celé obchodní podmínky si před souhlasem přečtěte v rámečku níže, nebo je otevřete na celé obrazovce.</p>
+    <p class="hint">Celé všeobecné obchodní podmínky si před souhlasem přečtěte v rámečku níže, nebo je otevřete na celé obrazovce.</p>
     ${termsInline()}
     <button type="button" class="btn ghost" data-act="go" data-view="customer">Zpět na kontrolu</button>
     <p class="hint">Objednávka se uloží s časem serveru ještě před zahájením jízdy. Bez ní jízdu nelze zahájit.</p>`);
@@ -788,8 +788,8 @@ function viewOrder() {
 
 function viewTerms() {
   const t = currentTerms();
-  return shell(S.customerLock ? "Režim zákazníka" : "Obchodní podmínky", `
-    <h1>Obchodní podmínky</h1>
+  return shell(S.customerLock ? "Režim zákazníka" : "Všeobecné obchodní podmínky", `
+    <h1>Všeobecné obchodní podmínky</h1>
     ${termsHead(t)}
     <div class="terms">${termsHtml(t.body, esc)}</div>
     ${termsSave()}
@@ -1025,7 +1025,7 @@ function viewAdmin() {
     <h2>Audit</h2>
     <p class="hint">Poslední záznamy. Hesla, PIN ani certifikát se sem neukládají.</p>
     ${(a.audit || []).slice(0, 15).map((e) => `<p>${esc(pragueParts(e.ts).both)} · ${esc(e.table)} · ${esc(e.op)}</p>`).join("") || `<p class="empty">Zatím prázdné.</p>`}
-    <p class="hint">Platné obchodní podmínky: ${esc(currentTerms().label)} (id ${esc(currentTerms().id)}). Starší verze se nemění, objednávka si pamatuje tu, kterou zákazník viděl.</p>`, true);
+    <p class="hint">Platné všeobecné obchodní podmínky: ${esc(currentTerms().label)} (id ${esc(currentTerms().id)}). Starší verze se nemění, objednávka si pamatuje tu, kterou zákazník viděl.</p>`, true);
 }
 
 function render() {

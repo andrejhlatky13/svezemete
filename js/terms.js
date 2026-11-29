@@ -8,7 +8,7 @@ export const TERMS_VERSION = "2.1";
 export const TERMS_VERSIONS = {
   "2.1": {
     id: "2.1",
-    title: "Obchodní podmínky SvezemeTě",
+    title: "Všeobecné obchodní podmínky SvezemeTě",
     label: "verze 2.1 ze dne 12. 11. 2026",
     validFrom: "21. 11. 2026",
     body: [
@@ -130,7 +130,7 @@ export const TERMS_VERSIONS = {
   },
   "2026-11-19": {
     id: "2026-11-19",
-    title: "Obchodní podmínky přepravy",
+    title: "Všeobecné obchodní podmínky přepravy",
     label: "verze 2026-11-19",
     validFrom: "19. 11. 2026",
     body: [
